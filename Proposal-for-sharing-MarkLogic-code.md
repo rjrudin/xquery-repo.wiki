@@ -28,3 +28,21 @@ The modules structure should account for two kinds of dependencies - those whose
 * transforms - transforms loaded [via the REST API](http://docs.marklogic.com/REST/PUT/v1/config/transforms/[name])
 
 With this standard structure, build tools can then be written that understand this structure and how to load all of the modules in the different directories. 
+
+### config structure
+
+The config structure should be based on the new [Management REST API](http://docs.marklogic.com/REST/management) in ML8. This API breaks down MarkLogic configuration into a set of nouns - e.g. databases, forests, groups, clusters - with some of those nouns breaking down into lower-level nouns - e.g. security breaks down into users, roles, amps, and more. These nouns suggest a directory structure which can then be used for the config directory in the package structure. Each directory would then contain JSON or XML files for configuring a particular resource, with the structure of those files defined by the Management API. The config directory would only define directories for the resources that a dependency wishes to configure.
+
+Thus, a dependency config directory could look like:
+
+    /databases
+        content-database.json
+        triggers-database.json
+    /scheduled-tasks
+        my-task.json
+    /security
+        /users
+            jane.json
+            john.json
+        /roles
+            my-role.json
