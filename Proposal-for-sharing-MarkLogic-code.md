@@ -23,3 +23,8 @@ The modules structure should account for two kinds of dependencies - those whose
 
 * ext - assets loaded either [via the REST API](http://docs.marklogic.com/REST/PUT/v1/ext/[directories]/[asset]) or XCC/mlcp
 * options - search options loaded [via the REST API](http://docs.marklogic.com/REST/PUT/v1/config/query/['default'-or-name])
+* services - services/resources loaded [via the REST API](http://docs.marklogic.com/REST/PUT/v1/resources/[name])
+* src - modules loaded directly into the root of the modules database, most likely via XCC/mlcp
+* transforms - transforms loaded [via the REST API](http://docs.marklogic.com/REST/PUT/v1/config/transforms/[name])
+
+With this standard structure, build tools can then be written that understand this structure and how to load all of the modules in the different directories. 
