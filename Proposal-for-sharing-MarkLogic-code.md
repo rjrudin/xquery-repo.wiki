@@ -3,6 +3,7 @@
 Sharing code in MarkLogic currently involves just copying source files around. If you have a module that I'd like to use, my only choice is to get a copy of it and store it in my project's version control system. It's analogous to not having JAR files in Java and instead passing source files around without any concept of version numbers, dependencies, or origin. 
 
 # A solution
+
 The proposal below is for a package structure for sharing MarkLogic code - a zip format analogous to a JAR file. The goals of this structure are to allow MarkLogic modules to be packaged up and treated like any other dependency:
 
 1. A package would have a group and a name and a version number
