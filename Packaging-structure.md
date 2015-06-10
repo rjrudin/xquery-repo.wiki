@@ -18,3 +18,7 @@ In MarkLogic, a dependency can contribute two kinds of things to an application 
 
 ### modules structure
 
+The modules structure should account for two kinds of dependencies - those whose modules should be loaded via the REST API, and those whose modules can just be loaded directly into the modules database. For modules loaded via the REST API, the structure is based on what [samplestack does](https://github.com/marklogic/marklogic-samplestack/tree/master/database). The structure under the "config" directory then is:
+
+* ext - assets loaded either [via the REST API](http://docs.marklogic.com/REST/PUT/v1/ext/[directories]/[asset]) or XCC/mlcp
+* options - search options loaded [via the REST API](http://docs.marklogic.com/REST/PUT/v1/config/query/['default'-or-name])
